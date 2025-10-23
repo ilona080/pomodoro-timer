@@ -1,0 +1,337 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 20.0px 'Helvetica Neue'; min-height: 25.0px}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'; min-height: 16.0px}
+  </style>
+</head>
+<body>
+<p class="p1"><b></b><br></p>
+<p class="p2"><b>&lt;!DOCTYPE html&gt;</b></p>
+<p class="p2"><b>&lt;html lang="en"&gt;</b></p>
+<p class="p2"><b>&lt;head&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">    </span>&lt;title&gt;Pomodoro Focus Timer </b>🍅<b>&lt;/title&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">    </span>&lt;style&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>/* CSS is embedded here for a clean, single-file solution */</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>:root {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>--focus-color: #e57373; /* Light Red/Tomato for Focus */</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>--break-color: #64b5f6;<span class="Apple-converted-space">  </span>/* Light Blue for Break */</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>--background-color: #fafafa;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>--text-color: #333;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>--card-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>body {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>font-family: 'Roboto', sans-serif;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>background-color: var(--background-color);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>display: flex;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>justify-content: center;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>align-items: center;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>min-height: 100vh;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>margin: 0;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>transition: background-color 0.5s;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>.container {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>background-color: #ffffff;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>padding: 40px 30px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>border-radius: 15px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>box-shadow: var(--card-shadow);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>max-width: 400px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>width: 90%;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>text-align: center;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>h1 {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>color: var(--focus-color);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>margin-bottom: 25px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>font-size: 1.8em;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>/* TIMER STYLES */</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>.timer-display {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>font-size: 4em;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>font-weight: 700;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>color: var(--text-color);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>margin: 20px 0;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>letter-spacing: 2px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>.timer-buttons button {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>background-color: var(--focus-color);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>color: white;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>border: none;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>padding: 10px 20px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>margin: 0 5px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>border-radius: 8px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>cursor: pointer;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>font-size: 1em;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>transition: background-color 0.2s, transform 0.1s;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>.timer-buttons button:hover {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>background-color: #d32f2f; /* Darken focus color */</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>.timer-buttons button:active {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>transform: scale(0.98);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>/* TASK LIST STYLES */</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>.task-list-section {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>margin-top: 30px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>border-top: 1px solid #eee;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>padding-top: 20px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>.task-list-section h2 {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>font-size: 1.2em;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>color: var(--text-color);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>margin-bottom: 15px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>#taskInput {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>width: 70%;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>padding: 8px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>border: 1px solid #ddd;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>border-radius: 5px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>#addTaskBtn {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>padding: 8px 10px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>background-color: #4CAF50; /* Green for Add */</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>color: white;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>border: none;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>border-radius: 5px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>cursor: pointer;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>#addTaskBtn:hover {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>background-color: #388e3c; /* Darker green */</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>#taskList {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>list-style: none;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>padding: 0;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>text-align: left;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>margin-top: 15px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>#taskList li {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>padding: 10px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>border-bottom: 1px solid #eee;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>display: flex;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>justify-content: space-between;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>align-items: center;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>transition: background-color 0.2s;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>#taskList li:last-child {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>border-bottom: none;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>#taskList li.completed {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>text-decoration: line-through;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>color: #aaa;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b><span class="Apple-converted-space">        </span></b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>/* Container for task action buttons (Done and Delete) */</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>.task-actions {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>display: flex;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>gap: 8px;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>.task-actions button {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>background: none;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>border: none;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>cursor: pointer;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>font-weight: bold;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>font-size: 0.9em;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>.complete-btn {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>color: #4CAF50;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b><span class="Apple-converted-space">        </span></b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>.delete-btn {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>color: #f44336; /* Red for Delete */</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>.complete-btn:hover {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>color: #388e3c;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b><span class="Apple-converted-space">        </span></b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>.delete-btn:hover {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>color: #d32f2f;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p2"><b><span class="Apple-converted-space">    </span>&lt;/style&gt;</b></p>
+<p class="p2"><b>&lt;/head&gt;</b></p>
+<p class="p2"><b>&lt;body&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">    </span>&lt;div class="container"&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>&lt;h1&gt;Pomodoro Focus Timer </b>🧠<b>&lt;/h1&gt;</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>&lt;p id="modeDisplay"&gt;Focus Time&lt;/p&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>&lt;div class="timer-display" id="timer"&gt;25:00&lt;/div&gt;</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>&lt;div class="timer-buttons"&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>&lt;button id="startStopBtn"&gt;Start&lt;/button&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>&lt;button id="resetBtn"&gt;Reset&lt;/button&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>&lt;button id="skipBtn"&gt;Skip&lt;/button&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>&lt;/div&gt;</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>&lt;div class="task-list-section"&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>&lt;h2&gt;Current Task List&lt;/h2&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>&lt;div&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>&lt;input type="text" id="taskInput" placeholder="Enter a task..." maxlength="50"&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>&lt;button id="addTaskBtn"&gt;Add&lt;/button&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>&lt;/div&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>&lt;ul id="taskList"&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>&lt;/ul&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>&lt;/div&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">    </span>&lt;/div&gt;</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">    </span>&lt;script&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>// JavaScript is embedded here</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>const FOCUS_TIME = 25 * 60; // 25 minutes in seconds</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>const BREAK_TIME = 5 * 60;<span class="Apple-converted-space">  </span>// 5 minutes in seconds</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>let timeLeft = FOCUS_TIME;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>let isRunning = false;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>let isFocusMode = true;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>let timerInterval = null;</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>const timerDisplay = document.getElementById('timer');</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>const modeDisplay = document.getElementById('modeDisplay');</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>const startStopBtn = document.getElementById('startStopBtn');</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>const taskInput = document.getElementById('taskInput');</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>const addTaskBtn = document.getElementById('addTaskBtn');</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>const taskList = document.getElementById('taskList');</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>// --- TIMER FUNCTIONS (Unchanged) ---</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>function updateDisplay() {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>const minutes = Math.floor(timeLeft / 60);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>const seconds = timeLeft % 60;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>timerDisplay.textContent =<span class="Apple-converted-space"> </span></b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>`${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;</b></p>
+<p class="p3"><b><span class="Apple-converted-space">            </span></b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>const mode = isFocusMode ? "Focus Time" : "Break Time";</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>modeDisplay.textContent = mode;</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>const color = isFocusMode ? 'var(--focus-color)' : 'var(--break-color)';</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>startStopBtn.style.backgroundColor = color;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>document.body.style.backgroundColor = isFocusMode ? '#fff0f0' : '#eff4ff';<span class="Apple-converted-space"> </span></b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>function startTimer() {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>if (isRunning) return;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>isRunning = true;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>startStopBtn.textContent = 'Pause';</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>timerInterval = setInterval(() =&gt; {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>timeLeft--;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>updateDisplay();</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>if (timeLeft &lt;= 0) {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                    </span>clearInterval(timerInterval);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                    </span>isRunning = false;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                    </span>new Audio('https://www.soundjay.com/misc/sounds/bell-ring-01.mp3').play().catch(() =&gt; {});<span class="Apple-converted-space"> </span></b></p>
+<p class="p2"><b><span class="Apple-converted-space">                    </span>toggleMode();</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>}</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>}, 1000);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>function pauseTimer() {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>clearInterval(timerInterval);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>isRunning = false;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>startStopBtn.textContent = 'Start';</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>function resetTimer() {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>pauseTimer();</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>isFocusMode = true;<span class="Apple-converted-space"> </span></b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>timeLeft = FOCUS_TIME;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>updateDisplay();</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>function toggleMode() {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>isFocusMode = !isFocusMode;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>timeLeft = isFocusMode ? FOCUS_TIME : BREAK_TIME;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>updateDisplay();</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>startTimer();</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>// --- TASK LIST FUNCTIONS (Modified) ---</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>function renderTask(taskText) {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>const li = document.createElement('li');</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>li.innerHTML = `</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>&lt;span&gt;${taskText}&lt;/span&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>&lt;div class="task-actions"&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                    </span>&lt;button class="complete-btn" onclick="toggleComplete(this)"&gt;</b>✅<b> Done&lt;/button&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                    </span>&lt;button class="delete-btn" onclick="deleteTask(this)"&gt;</b>🗑️<b> Delete&lt;/button&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>&lt;/div&gt;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>`;</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>taskList.appendChild(li);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>function addTask() {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>const taskText = taskInput.value.trim();</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>if (taskText) {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>renderTask(taskText);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>taskInput.value = '';</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>}</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>function toggleComplete(button) {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>const listItem = button.parentNode.parentNode; // Parent of task-actions div</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>listItem.classList.toggle('completed');</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>button.textContent = listItem.classList.contains('completed') ? 'Undo' : '</b>✅<b> Done';</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>/**</b></p>
+<p class="p2"><b><span class="Apple-converted-space">         </span>* New function to remove the task element from the list.</b></p>
+<p class="p2"><b><span class="Apple-converted-space">         </span>* @param {HTMLElement} button - The delete button element.</b></p>
+<p class="p2"><b><span class="Apple-converted-space">         </span>*/</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>function deleteTask(button) {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>const listItem = button.parentNode.parentNode; // Parent of task-actions div</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>listItem.remove(); // Removes the &lt;li&gt; element from the DOM</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>}</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>// --- EVENT LISTENERS (Slightly modified to reference the buttons) ---</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>document.getElementById('startStopBtn').addEventListener('click', () =&gt; {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>if (isRunning) {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>pauseTimer();</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>} else {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>startTimer();</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>}</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>});</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>document.getElementById('resetBtn').addEventListener('click', resetTimer);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>document.getElementById('skipBtn').addEventListener('click', toggleMode);</b></p>
+<p class="p3"><b><span class="Apple-converted-space">        </span></b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>addTaskBtn.addEventListener('click', addTask);</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>taskInput.addEventListener('keydown', (e) =&gt; {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>if (e.key === 'Enter') {</b></p>
+<p class="p2"><b><span class="Apple-converted-space">                </span>addTask();</b></p>
+<p class="p2"><b><span class="Apple-converted-space">            </span>}</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>});</b></p>
+<p class="p3"><b></b><br></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>// Initial setup</b></p>
+<p class="p2"><b><span class="Apple-converted-space">        </span>updateDisplay();</b></p>
+<p class="p2"><b><span class="Apple-converted-space">    </span>&lt;/script&gt;</b></p>
+<p class="p2"><b>&lt;/body&gt;</b></p>
+<p class="p2"><b>&lt;/html&gt;</b></p>
+</body>
+</html>
